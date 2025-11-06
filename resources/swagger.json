@@ -1,0 +1,250 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Task Progress API",
+    "version": "1.0.0",
+    "description": "API Rest para acompanhamento da progressão de realização de tarefas de casa."
+  },
+  "paths": {
+    "/api/auth/login/parent": {
+      "post": {
+        "summary": "Login para pais",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ParentLogin" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Token JWT gerado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthResponse" } } } },
+          "401": { "description": "Credenciais inválidas" }
+        }
+      }
+    },
+    "/api/auth/login/child": {
+      "post": {
+        "summary": "Login para filhos",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ChildLogin" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Token JWT gerado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthResponse" } } } },
+          "401": { "description": "Credenciais inválidas" }
+        }
+      }
+    },
+    "/api/parents/register": {
+      "post": {
+        "summary": "Registrar novo pai",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Parent" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Pai registrado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Parent" } } } },
+          "400": { "description": "Dados inválidos ou email já registrado" }
+        }
+      }
+    },
+    "/api/parents": {
+      "get": {
+        "summary": "Listar pais",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de pais", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Parent" } } } } },
+          "401": { "description": "Não autenticado" }
+        }
+      }
+    },
+    "/api/parents/{id}": {
+      "get": {
+        "summary": "Buscar pai por ID",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Dados do pai", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Parent" } } } },
+          "404": { "description": "Pai não encontrado" },
+          "401": { "description": "Não autenticado" }
+        }
+      }
+    },
+    "/api/children/register": {
+      "post": {
+        "summary": "Registrar novo filho",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Child" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Filho registrado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Child" } } } },
+          "400": { "description": "Dados inválidos ou filho já registrado" }
+        }
+      }
+    },
+    "/api/children": {
+      "get": {
+        "summary": "Listar filhos",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de filhos", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Child" } } } } },
+          "401": { "description": "Não autenticado" }
+        }
+      }
+    },
+    "/api/children/{id}": {
+      "get": {
+        "summary": "Buscar filho por ID",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Dados do filho", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Child" } } } },
+          "404": { "description": "Filho não encontrado" },
+          "401": { "description": "Não autenticado" }
+        }
+      }
+    },
+    "/api/children/{id}/progress": {
+      "get": {
+        "summary": "Consultar progresso do filho",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Progresso do filho", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Progress" } } } },
+          "404": { "description": "Filho não encontrado" },
+          "401": { "description": "Não autenticado" }
+        }
+      }
+    },
+    "/api/tasks": {
+      "post": {
+        "summary": "Registrar nova tarefa",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Task" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Tarefa registrada", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Task" } } } },
+          "400": { "description": "Dados inválidos" },
+          "401": { "description": "Não autenticado" }
+        }
+      },
+      "get": {
+        "summary": "Listar tarefas",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de tarefas", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Task" } } } } },
+          "401": { "description": "Não autenticado" }
+        }
+      }
+    },
+    "/api/tasks/complete": {
+      "post": {
+        "summary": "Registrar tarefa realizada pelo filho",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CompleteTask" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Tarefa registrada como realizada", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" } } } } } },
+          "400": { "description": "Dados inválidos ou tarefa já realizada" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Parent": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "password": { "type": "string" }
+        }
+      },
+      "ParentLogin": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string" },
+          "password": { "type": "string" }
+        }
+      },
+      "Child": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "parentId": { "type": "string" },
+          "password": { "type": "string" }
+        }
+      },
+      "ChildLogin": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "parentId": { "type": "string" },
+          "password": { "type": "string" }
+        }
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" }
+        }
+      },
+      "CompleteTask": {
+        "type": "object",
+        "properties": {
+          "childId": { "type": "string" },
+          "taskId": { "type": "string" }
+        }
+      },
+      "Progress": {
+        "type": "object",
+        "properties": {
+          "totalTasks": { "type": "integer" },
+          "completed": { "type": "integer" },
+          "progress": { "type": "number" }
+        }
+      },
+      "AuthResponse": {
+        "type": "object",
+        "properties": {
+          "token": { "type": "string" }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

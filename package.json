@@ -1,0 +1,15 @@
+{
+  "name": "task-progress-api",
+  "version": "1.0.0",
+  "description": "API Rest para acompanhamento da progressão de realização de tarefas de casa.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "swagger-ui-express": "^4.6.3",
+    "uuid": "^13.0.0"
+  }
+}
